@@ -1,0 +1,50 @@
+The code is under the MIT License below. The texts in lib/books/ are not: each
+keeps the license of its edition.
+
+  Tanya, Derech Mitzvosecha, Likutei Torah, Torah Or
+    (c) Kehot Publication Society (http://kehot.com), CC BY-NC, by way of
+    Sefaria.
+  Mishnah
+    Torat Emet 357 (http://www.toratemetfreeware.com), CC BY-NC, by way of
+    Sefaria.
+  The Gate of Unity
+    Neirot, 2023 (http://neirot.com/the-gate-of-unity-with-hebrew/), by way of
+    Sefaria, which states no license and asks that such a text be treated as
+    CC BY-NC.
+  Chumash
+    Tanach with Ta'amei Hamikra (http://www.tanach.us/Tanach.xml), public
+    domain.
+  Rashi
+    Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann,
+    1929-1934, public domain.
+
+CC BY-NC: https://creativecommons.org/licenses/by-nc/4.0/
+Changes made to all of them: the markup was turned into plain text with
+offsets, whitespace was tidied, and the letter form U+FB20 was replaced by a
+regular ayin.
+
+Not made or endorsed by Sefaria.
+
+--------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Yehuda Ringler
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
