@@ -1,0 +1,21 @@
+name: seforim_example
+description: Reads two of the books, and ships only those two.
+publish_to: none
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  seforim_offline:
+    path: ..
+
+dev_dependencies:
+  lints: ^6.0.0
+
+flutter:
+  assets:
+    # The books this app ships. The rest stay out of its build.
+    - packages/seforim_offline/books/tanya/
+    - packages/seforim_offline/books/chumash/

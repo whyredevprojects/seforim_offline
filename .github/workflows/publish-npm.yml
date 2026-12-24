@@ -1,0 +1,30 @@
+# Publishes the npm package when a version tag (v1.2.3) is pushed.
+#
+# No token is stored: npm trusts this workflow by name, once it is set as the
+# package's trusted publisher on npmjs.com. That setting needs the package to
+# exist, so the first version is published by hand (see README).
+name: Publish to npm
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: npm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: The tag is the package's version
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm publish
