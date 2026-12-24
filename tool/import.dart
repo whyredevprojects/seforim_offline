@@ -74,11 +74,12 @@ Future<void> _import(BookSource book, Set<String> taken) async {
     final texts = await Future.wait([for (final l in batch) _text(book, l)]);
     for (final (n, leaf) in batch.indexed) {
       final version = texts[n];
-      final edition = version['versionTitle']! as String;
+      // Wikisource's edition has a page, so a source, for each text.
+      final edition = '${version['versionTitle']} ${version['versionSource']}';
       editions.putIfAbsent(
         edition,
         () => {
-          'title': edition,
+          'title': version['versionTitle'],
           'source': version['versionSource'],
           'license': version['license'],
         },
@@ -159,12 +160,17 @@ typedef _Section = ({int number, String? title, List<_Line> lines});
 
 Future<List<_Leaf>> _leaves(BookSource book) async {
   final titles = <(String, Json?)>[for (final t in book.titles) (t, null)];
-  if (book.category case final category?) {
-    final toc = await _get('index') as List<Object?>;
-    final top = toc.cast<Json>().firstWhere((c) => c['category'] == category);
-    for (final c in (top['contents']! as List<Object?>).cast<Json>()) {
+  if (book.category.isNotEmpty) {
+    var inside = await _get('index') as List<Object?>;
+    for (final category in book.category) {
+      final found = inside.cast<Json>().firstWhere(
+        (c) => c['category'] == category,
+      );
+      inside = found['contents']! as List<Object?>;
+    }
+    for (final c in inside.cast<Json>()) {
       final name = c['category'] as String?;
-      if (name == null || !name.startsWith('Seder ')) continue;
+      if (name == null || !book.groups.any(name.startsWith)) continue;
       final group = {'he': c['heCategory'], 'en': name};
       for (final t in (c['contents']! as List<Object?>).cast<Json>()) {
         titles.add((t['title']! as String, group));
@@ -252,7 +258,7 @@ String hebrewNumber(int n) {
 // ---------------------------------------------------------------- Sefaria
 
 Future<Json> _text(BookSource book, _Leaf leaf) async {
-  for (final edition in book.editions) {
+  for (final MapEntry(key: edition, value: license) in book.editions.entries) {
     final answer =
         await _get(
               'v3/texts/${_path(leaf.ref)}'
@@ -262,10 +268,10 @@ Future<Json> _text(BookSource book, _Leaf leaf) async {
     final versions = answer['versions']! as List<Object?>;
     if (versions.isEmpty) continue;
     final version = versions.first! as Json;
-    if (version['license'] != book.license) {
+    if (version['license'] != license) {
       throw StateError(
         '${leaf.ref}: the license is now "${version['license']}", '
-        'not "${book.license}"',
+        'not "$license"',
       );
     }
     return version;

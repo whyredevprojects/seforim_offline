@@ -31,8 +31,8 @@ CleanLine cleanLine(String html) {
         space = out.isNotEmpty;
         continue;
       }
-      // Invisible direction marks. Hebrew needs none.
-      if (c == '\u200e' || c == '\u200f') continue;
+      // Invisible: direction marks, which Hebrew doesn't need, and a joiner.
+      if (c == '\u200e' || c == '\u200f' || c == '\u200d') continue;
       if (space) out.write(' ');
       space = false;
       marks.addAll(pending.map((m) => (out.length, m)));
@@ -61,6 +61,9 @@ CleanLine cleanLine(String html) {
       case 'br' || 'br/' || 'br /':
         addText(' ');
       case 'big' || '/big' || '/i':
+        break;
+      // The Rambam's three drawings of tefillin. A line is only text.
+      case _ when tag == 'img' || tag.startsWith('img '):
         break;
       default:
         final mark = _mark.firstMatch(tag);

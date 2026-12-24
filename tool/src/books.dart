@@ -7,9 +7,9 @@ final class BookSource {
     required this.he,
     required this.en,
     this.titles = const [],
-    this.category,
+    this.category = const [],
+    this.groups = const [],
     required this.editions,
-    required this.license,
   });
 
   final Sefer sefer;
@@ -19,19 +19,20 @@ final class BookSource {
   /// Sefaria's index titles.
   final List<String> titles;
 
-  /// Instead of [titles]: a category of Sefaria's whose subcategories starting
-  /// with `Seder` hold the titles, and name the groups.
-  final String? category;
+  /// Instead of [titles]: the way through Sefaria's categories to one whose
+  /// subcategories hold the titles, and name the groups.
+  final List<String> category;
 
-  /// Sefaria's version titles. The first one a text has is used.
-  final List<String> editions;
+  /// How the names of the subcategories to take from [category] begin.
+  final List<String> groups;
 
-  /// What Sefaria must say the license is. The import stops if it says
+  /// Sefaria's version titles, each with what Sefaria must say its license is.
+  /// The first one a text has is used. The import stops if the license is
   /// anything else, so a change of license is never picked up unnoticed.
-  final String license;
+  final Map<String, String> editions;
 }
 
-const _kehot = ['Kehot Publication Society'];
+const _kehot = {'Kehot Publication Society': 'CC-BY-NC'};
 const _torah = ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy'];
 
 const books = [
@@ -41,7 +42,6 @@ const books = [
     en: 'Tanya',
     titles: ['Tanya'],
     editions: _kehot,
-    license: 'CC-BY-NC',
   ),
   BookSource(
     Sefer.derechMitzvosecha,
@@ -49,7 +49,6 @@ const books = [
     en: 'Derech Mitzvosecha',
     titles: ['Derekh Mitzvotekha'],
     editions: _kehot,
-    license: 'CC-BY-NC',
   ),
   BookSource(
     Sefer.likuteiTorah,
@@ -57,7 +56,6 @@ const books = [
     en: 'Likutei Torah',
     titles: ['Likkutei Torah'],
     editions: _kehot,
-    license: 'CC-BY-NC',
   ),
   BookSource(
     Sefer.torahOr,
@@ -65,33 +63,46 @@ const books = [
     en: 'Torah Or',
     titles: ['Torah Ohr'],
     editions: _kehot,
-    license: 'CC-BY-NC',
   ),
   BookSource(
     Sefer.gateOfUnity,
     he: 'שער היחוד',
     en: 'The Gate of Unity',
     titles: ['The Gate of Unity'],
-    editions: ['Neirot, 2023'],
-    license: 'unknown',
+    editions: {'Neirot, 2023': 'unknown'},
   ),
   BookSource(
     Sefer.mishnah,
     he: 'משנה',
     en: 'Mishnah',
-    category: 'Mishnah',
+    category: ['Mishnah'],
+    groups: ['Seder '],
     // The one vowelized edition that isn't under full copyright. The public
     // domain one ("Mishnah, ed. Romm, Vilna 1913") has no vowels.
-    editions: ['Torat Emet 357'],
-    license: 'CC-BY-NC',
+    editions: {'Torat Emet 357': 'CC-BY-NC'},
+  ),
+  BookSource(
+    Sefer.rambam,
+    he: 'משנה תורה',
+    en: 'Mishneh Torah',
+    category: ['Halakhah', 'Mishneh Torah'],
+    // Not `Commentary`, which is in the same category.
+    groups: ['Introduction', 'Sefer '],
+    editions: {
+      // With vowels.
+      'Torat Emet 363': 'CC-BY-NC',
+      // Sefaria has Sefer Ahavah only in this release of the same edition.
+      'Torat Emet 370': 'CC-BY-NC',
+      // The introduction and the lists of mitzvos, which Torat Emet lacks.
+      'Wikisource Mishneh Torah': 'CC-BY-SA',
+    },
   ),
   BookSource(
     Sefer.chumash,
     he: 'חומש',
     en: 'Chumash',
     titles: _torah,
-    editions: ["Tanach with Ta'amei Hamikra"],
-    license: 'Public Domain',
+    editions: {"Tanach with Ta'amei Hamikra": 'Public Domain'},
   ),
   BookSource(
     Sefer.rashi,
@@ -104,13 +115,14 @@ const books = [
       'Rashi on Numbers',
       'Rashi on Deuteronomy',
     ],
-    editions: [
+    editions: {
       "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. "
-          'Silbermann, 1929-1934',
+              'Silbermann, 1929-1934':
+          'Public Domain',
       // Sefaria has Numbers only in this revision of the same edition.
       "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. "
-          'Silbermann -- corrected vocalization',
-    ],
-    license: 'Public Domain',
+              'Silbermann -- corrected vocalization':
+          'Public Domain',
+    },
   ),
 ];

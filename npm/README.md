@@ -26,6 +26,7 @@ ES modules only, with TypeScript types.
 | `seforim-offline/torah-or` | `torahOr` | Torah Or | CC BY-NC |
 | `seforim-offline/gate-of-unity` | `gateOfUnity` | The Gate of Unity | not stated; treat as CC BY-NC |
 | `seforim-offline/mishnah` | `mishnah` | Mishnah, with vowels | CC BY-NC |
+| `seforim-offline/rambam` | `rambam` | Mishneh Torah, with vowels | CC BY-NC; the introduction CC BY-SA |
 | `seforim-offline/chumash` | `chumash` | Chumash, with vowels and trop | Public domain |
 | `seforim-offline/rashi` | `rashi` | Rashi on Chumash, with vowels | Public domain |
 

@@ -33,6 +33,11 @@ void main() {
       expect(cleanLine(' \u200fﬠל\u00a0 כן: \n').text, 'על כן:');
     });
 
+    test('leaves a drawing out', () {
+      final line = cleanLine('כתב <img src="data:image/png;base64,iVBO=">זה');
+      expect(line.text, 'כתב זה');
+    });
+
     test('stops at markup it does not know', () {
       expect(() => cleanLine('<sup>1</sup>א'), throwsFormatException);
       expect(() => cleanLine('א&nbsp;ב'), throwsFormatException);

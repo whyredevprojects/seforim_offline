@@ -37,7 +37,7 @@ A Flutter package normally declares its assets in its own pubspec, and then
 every app that depends on it gets them all. This package declares none. Its
 books are under `lib/`, where Flutter lets the *app* list a dependency's files,
 and the build copies what is listed. So the whole package is downloaded to the
-developer's machine (about 5 MB), and the app gets its own books. CI builds
+developer's machine (about 8 MB), and the app gets its own books. CI builds
 [`example/`](example), which lists two books, and fails if a third turns up.
 
 ## The books
@@ -50,13 +50,16 @@ developer's machine (about 5 MB), and the app gets its own books. CI builds
 | `torah_or` | Torah Or | 2.4 MB | 0.6 MB | Kehot | CC BY-NC |
 | `gate_of_unity` | The Gate of Unity (שער היחוד) | 0.5 MB | 0.1 MB | Neirot, 2023 | not stated; treat as CC BY-NC |
 | `mishnah` | All 63 tractates, with vowels | 3.2 MB | 0.6 MB | Torat Emet | CC BY-NC |
+| `rambam` | Mishneh Torah, all 14 books, with vowels, and the introduction | 12.9 MB | 2.5 MB | Torat Emet; the introduction Wikisource | CC BY-NC; the introduction CC BY-SA |
 | `chumash` | Chumash, with vowels and trop | 1.6 MB | 0.4 MB | tanach.us | Public domain |
 | `rashi` | Rashi on Chumash, with vowels | 2.8 MB | 0.8 MB | Rosenbaum and Silbermann | Public domain |
 
 **CC BY-NC means the app can't be commercial, and has to credit the edition.**
 [LICENSE](LICENSE) has the credits, and Flutter adds that file to an app's
 licenses page by itself. `PartInfo.edition` has the same facts, to show beside
-the text.
+the text. The Rambam's introduction (the part before the first halachos, with the
+lists of mitzvos) is CC BY-SA instead: credit Wikisource, and share any changed
+version under the same license.
 
 ## What's in a line
 
