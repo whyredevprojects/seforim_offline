@@ -7,6 +7,7 @@ enum Sefer {
   torahOr('torah_or'),
   gateOfUnity('gate_of_unity'),
   mishnah('mishnah'),
+  rambam('rambam'),
   chumash('chumash'),
   rashi('rashi');
 
@@ -45,8 +46,8 @@ final class Edition {
   /// Where Sefaria took the text from, as a URL.
   final String source;
 
-  /// As Sefaria states it: `Public Domain`, `CC-BY-NC`, or `unknown`, which
-  /// Sefaria asks developers to treat as CC-BY-NC.
+  /// As Sefaria states it: `Public Domain`, `CC-BY-NC`, `CC-BY-SA`, or
+  /// `unknown`, which Sefaria asks developers to treat as CC-BY-NC.
   final String license;
 
   bool get isPublicDomain => license == 'Public Domain';

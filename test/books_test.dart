@@ -59,6 +59,14 @@ void main() {
     expect(await chapters(Sefer.chumash), [50, 40, 27, 36, 34]);
     expect(await chapters(Sefer.mishnah), hasLength(63));
 
+    // 83 sets of halachos with 1,000 chapters by the Rambam's count, which has
+    // no numbers for the order of prayer; then the four texts of the
+    // introduction, the last of them an overview of the 14 books.
+    final rambam = await chapters(Sefer.rambam);
+    expect(rambam.take(4), [1, 1, 1, 14]);
+    expect(rambam.skip(4), hasLength(84));
+    expect(rambam.skip(4).reduce((a, b) => a + b), 1005);
+
     final tanya = await library.book(Sefer.tanya);
     expect(tanya.part('part-i-likkutei-amarim').sections, hasLength(53));
     expect(

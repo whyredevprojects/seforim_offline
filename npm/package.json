@@ -1,8 +1,8 @@
 {
   "name": "seforim-offline",
-  "version": "0.1.0",
-  "description": "Hebrew texts from Sefaria, offline: Tanya, Likkutei Torah, Torah Or, Derech Mitzvosecha, The Gate of Unity, Mishnah and Chumash with Rashi. A bundle carries only the books it imports.",
-  "keywords": ["judaism", "torah", "hebrew", "sefaria", "tanya", "mishnah"],
+  "version": "0.2.0",
+  "description": "Hebrew texts from Sefaria, offline: Tanya, Likkutei Torah, Torah Or, Derech Mitzvosecha, The Gate of Unity, Mishnah, Rambam and Chumash with Rashi. A bundle carries only the books it imports.",
+  "keywords": ["judaism", "torah", "hebrew", "sefaria", "tanya", "mishnah", "rambam"],
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
