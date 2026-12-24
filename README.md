@@ -1,7 +1,8 @@
 # seforim_offline
 
 Hebrew texts from [Sefaria](https://www.sefaria.org) as a Dart package. An app
-reads them with no network, and ships only the books it uses.
+reads them with no network, and ships only the books it uses. The same books are
+an npm package, [`seforim-offline`](npm/README.md).
 
 ## Use
 
@@ -90,5 +91,19 @@ dart run tool/import.dart tanya    # one
 Lines keep their ids, and the import stops if an edition's license changed. To
 add a book, add it to `Sefer` and to `tool/src/books.dart`, import it, and add
 its license to `LICENSE` and the table above.
+
+## Releasing
+
+Raise `version` in `pubspec.yaml` and `npm/package.json` together (a test keeps
+them equal), then push a tag such as `v0.2.0`: a workflow publishes to npm. The
+first version of each is published by hand, by someone signed in:
+
+```sh
+dart pub publish                          # pub.dev
+cd npm && npm ci && npm publish           # npm
+```
+
+After that, set this repository and `publish-npm.yml` as the package's
+[trusted publisher](https://docs.npmjs.com/trusted-publishers/) on npmjs.com.
 
 Not made or endorsed by Sefaria.

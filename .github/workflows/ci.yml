@@ -21,3 +21,17 @@ jobs:
       - run: dart test
       - name: The example's build holds only the books it lists
         run: tool/check_example_build.sh
+  npm:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: npm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm test

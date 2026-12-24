@@ -1,0 +1,33 @@
+{
+  "name": "seforim-offline",
+  "version": "0.1.0",
+  "description": "Hebrew texts from Sefaria, offline: Tanya, Likkutei Torah, Torah Or, Derech Mitzvosecha, The Gate of Unity, Mishnah and Chumash with Rashi. A bundle carries only the books it imports.",
+  "keywords": ["judaism", "torah", "hebrew", "sefaria", "tanya", "mishnah"],
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/whyredevprojects/seforim_offline.git",
+    "directory": "npm"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.js",
+    "./*": "./dist/*.js"
+  },
+  "files": ["dist"],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node tool/build_books.ts",
+    "typecheck": "tsc",
+    "test": "node --test test/*.test.ts",
+    "prepack": "npm run build && cp ../LICENSE LICENSE"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}
