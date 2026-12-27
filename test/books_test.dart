@@ -59,6 +59,32 @@ void main() {
     expect(await chapters(Sefer.chumash), [50, 40, 27, 36, 34]);
     expect(await chapters(Sefer.mishnah), hasLength(63));
 
+    // The 24 seforim without the Chumash, where Sefaria counts 34: Shmuel,
+    // Melachim, Divrei HaYamim and Ezra in two each, and Trei Asar in twelve.
+    final nach = await library.book(Sefer.nach);
+    expect(nach.parts, hasLength(34));
+    expect(nach.part('psalms').sections, hasLength(150));
+    var verses = 0;
+    for (final info in nach.parts) {
+      final part = await library.part(info);
+      verses += part.sections.expand((s) => s.lines).length;
+    }
+    expect(verses, 17360);
+    final names = {for (final p in nach.parts) p.ref};
+    expect({
+      for (final p in (await library.book(Sefer.rashiNach)).parts)
+        p.ref.replaceFirst('Rashi on ', ''),
+    }, names);
+    for (final (sefer, name) in [
+      (Sefer.metzudasDavid, 'Metzudat David on '),
+      (Sefer.metzudasTzion, 'Metzudat Zion on '),
+    ]) {
+      expect({
+        for (final p in (await library.book(sefer)).parts)
+          p.ref.replaceFirst(name, ''),
+      }, names.difference({'Ruth', 'Lamentations', 'Esther'}));
+    }
+
     // 83 sets of halachos with 1,000 chapters by the Rambam's count, which has
     // no numbers for the order of prayer; then the four texts of the
     // introduction, the last of them an overview of the 14 books.
@@ -90,6 +116,35 @@ void main() {
       first.text.substring(first.bold.first.start, first.bold.first.end),
       'בראשית.',
     );
+  });
+
+  test('a comment on Nach is on a verse that is there', () async {
+    final verses = {
+      for (final info in (await library.book(Sefer.nach)).parts)
+        info.ref: {
+          for (final s in (await library.part(info)).sections)
+            for (final l in s.lines) l.address.join(':'),
+        },
+    };
+    for (final sefer in [
+      Sefer.rashiNach,
+      Sefer.metzudasDavid,
+      Sefer.metzudasTzion,
+    ]) {
+      for (final info in (await library.book(sefer)).parts) {
+        final on = verses[info.ref.split(' on ').last]!;
+        for (final s in (await library.part(info)).sections) {
+          for (final l in s.lines) {
+            expect(l.address, hasLength(3), reason: info.ref);
+            expect(
+              on,
+              contains(l.address.take(2).join(':')),
+              reason: '${info.ref} ${l.address.join(':')}',
+            );
+          }
+        }
+      }
+    }
   });
 
   test('a book the app left out says what to add', () async {

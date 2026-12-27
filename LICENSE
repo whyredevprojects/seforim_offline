@@ -23,7 +23,20 @@ keeps the license of its edition.
   Rashi
     Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann,
     1929-1934, public domain.
+  Nach
+    Tanach with Ta'amei Hamikra (http://www.tanach.us/Tanach.xml), public
+    domain.
+  Rashi on Nach
+    Sefaria Vocalized Edition (https://www.sefaria.org), CC0, except:
+    Yehoshua: The Book of Joshua, Metsudah Publications, 1997, CC BY.
+    Melachim: The Metsudah Tanach series, Lakewood, N.J., CC BY.
+    Shir HaShirim, Rus, Eichah, Koheles and Esther: The Metsudah Five
+    Megillot, Lakewood, N.J., 2001, CC BY.
+    All by way of Sefaria.
+  Metzudas David, Metzudas Tzion
+    On Your Way (http://mobile.tora.ws/), public domain, by way of Sefaria.
 
+CC BY: https://creativecommons.org/licenses/by/4.0/
 CC BY-NC: https://creativecommons.org/licenses/by-nc/4.0/
 CC BY-SA: https://creativecommons.org/licenses/by-sa/4.0/
 Changes made to all of them: the markup was turned into plain text with
