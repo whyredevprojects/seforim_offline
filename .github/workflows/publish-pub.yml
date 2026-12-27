@@ -1,0 +1,14 @@
+# Publishes the Dart package when a version tag (v1.2.3) is pushed.
+#
+# No token is stored: pub.dev trusts this repository's tags, once publishing
+# from GitHub Actions is enabled on the package's Admin tab (see README).
+name: Publish to pub.dev
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+'] # On pub.dev: v{{version}}
+jobs:
+  publish:
+    permissions:
+      contents: read
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1

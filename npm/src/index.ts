@@ -7,7 +7,10 @@ export interface Title {
 /** The printed or digital edition a text was taken from, and its license. */
 export interface Edition {
   readonly title: string;
-  /** Where Sefaria took the text from, as a URL. */
+  /**
+   * Where Sefaria, or for Derech Chaim this package, took the text from, as a
+   * URL.
+   */
   readonly source: string;
   /**
    * As Sefaria states it: `Public Domain`, `CC0`, `CC-BY`, `CC-BY-NC`,
@@ -29,7 +32,10 @@ export interface Book<PartId extends string = string> {
 export interface PartInfo<Id extends string = string> {
   /** Permanent, and unique in the book. */
   readonly id: Id;
-  /** Sefaria's name for this part, such as `Torah Ohr, Bereshit`. */
+  /**
+   * Sefaria's name for this part, such as `Torah Ohr, Bereshit`. Sefaria
+   * doesn't have Derech Chaim; its book of that name is the Maharal's.
+   */
   readonly ref: string;
   readonly title: Title;
   /** What the book files this part under, such as a seder of Mishnah. */
@@ -67,7 +73,8 @@ export interface Line {
   /**
    * Where Sefaria has the line within its part, counting from 1: chapter and
    * paragraph, or for a commentary chapter, verse and comment. It can change with an
-   * update.
+   * update. In Derech Chaim, which Sefaria doesn't have, it is the chapter and
+   * the sentence.
    */
   readonly address: readonly number[];
   /** Plain text on one line, never empty. */

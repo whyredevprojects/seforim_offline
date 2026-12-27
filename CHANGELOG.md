@@ -1,3 +1,9 @@
+## 0.4.0
+
+- Adds the Mitteler Rebbe's Derech Chaim: the Hakdamah and the first 16
+  chapters of Shaar HaTeshuvah, from a scan. The other books are the same as in
+  0.3.0.
+
 ## 0.3.0
 
 - Adds Nevi'im and Kesuvim, so that with the Chumash all of Tanach is here;

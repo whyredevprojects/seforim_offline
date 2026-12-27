@@ -5,6 +5,7 @@ enum Sefer {
   derechMitzvosecha('derech_mitzvosecha'),
   likuteiTorah('likutei_torah'),
   torahOr('torah_or'),
+  derechChaim('derech_chaim'),
   gateOfUnity('gate_of_unity'),
   mishnah('mishnah'),
   rambam('rambam'),
@@ -49,7 +50,8 @@ final class Edition {
 
   final String title;
 
-  /// Where Sefaria took the text from, as a URL.
+  /// Where Sefaria, or for Derech Chaim this package, took the text from, as a
+  /// URL.
   final String source;
 
   /// As Sefaria states it: `Public Domain`, `CC0`, `CC-BY`, `CC-BY-NC`,
@@ -107,7 +109,8 @@ final class PartInfo {
   /// Permanent, and unique in the book.
   final String id;
 
-  /// Sefaria's name for this part, such as `Torah Ohr, Bereshit`.
+  /// Sefaria's name for this part, such as `Torah Ohr, Bereshit`. Sefaria
+  /// doesn't have Derech Chaim; its book of that name is the Maharal's.
   final String ref;
 
   final Title title;
@@ -191,7 +194,8 @@ final class Line {
   /// Where Sefaria has the line within its part, counting from 1: chapter and
   /// paragraph, or for a commentary chapter, verse and comment. Unlike [id] it can
   /// change with an update. `'${info.ref} ${address.join(':')}'` is a
-  /// reference Sefaria understands.
+  /// reference Sefaria understands, except in Derech Chaim, where the address
+  /// is the chapter and the sentence.
   final List<int> address;
 
   /// Plain text on one line, never empty.

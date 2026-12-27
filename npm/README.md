@@ -24,6 +24,7 @@ ES modules only, with TypeScript types.
 | `seforim-offline/derech-mitzvosecha` | `derechMitzvosecha` | Derech Mitzvosecha | CC BY-NC |
 | `seforim-offline/likutei-torah` | `likuteiTorah` | Likutei Torah | CC BY-NC |
 | `seforim-offline/torah-or` | `torahOr` | Torah Or | CC BY-NC |
+| `seforim-offline/derech-chaim` | `derechChaim` | Derech Chaim: the Hakdamah and chapters 1–16 | `unknown`: the edition says "All rights reserved" |
 | `seforim-offline/gate-of-unity` | `gateOfUnity` | The Gate of Unity | not stated; treat as CC BY-NC |
 | `seforim-offline/mishnah` | `mishnah` | Mishnah, with vowels | CC BY-NC |
 | `seforim-offline/rambam` | `rambam` | Mishneh Torah, with vowels | CC BY-NC; the introduction CC BY-SA |
@@ -52,6 +53,7 @@ never import isn't in the build at all.
 or bookmarks made in one work in the other. `address` is the line's place in
 Sefaria (`[chapter, paragraph]`; for Rashi and the
 Metzudos, `[chapter, verse, comment]`) and
-can change with an update.
+can change with an update. Derech Chaim isn't from Sefaria: it was read by OCR
+from a scan and proofread, and its addresses are `[chapter, sentence]`.
 
 Not made or endorsed by Sefaria.

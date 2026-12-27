@@ -1,9 +1,9 @@
 name: seforim_offline
 description: >-
   Hebrew texts from Sefaria, offline: Tanya, Likkutei Torah, Torah Or, Derech
-  Mitzvosecha, The Gate of Unity, Mishnah, Rambam, and Tanach with Rashi and
-  Metzudos. An app ships only the books it lists.
-version: 0.3.0
+  Mitzvosecha, Derech Chaim, The Gate of Unity, Mishnah, Rambam, and Tanach
+  with Rashi and Metzudos. An app ships only the books it lists.
+version: 0.4.0
 repository: https://github.com/whyredevprojects/seforim_offline
 topics:
   - judaism
