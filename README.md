@@ -37,7 +37,7 @@ A Flutter package normally declares its assets in its own pubspec, and then
 every app that depends on it gets them all. This package declares none. Its
 books are under `lib/`, where Flutter lets the *app* list a dependency's files,
 and the build copies what is listed. So the whole package is downloaded to the
-developer's machine (about 8 MB), and the app gets its own books. CI builds
+developer's machine (about 13 MB), and the app gets its own books. CI builds
 [`example/`](example), which lists two books, and fails if a third turns up.
 
 ## The books
@@ -53,21 +53,34 @@ developer's machine (about 8 MB), and the app gets its own books. CI builds
 | `rambam` | Mishneh Torah, all 14 books, with vowels, and the introduction | 12.9 MB | 2.5 MB | Torat Emet; the introduction Wikisource | CC BY-NC; the introduction CC BY-SA |
 | `chumash` | Chumash, with vowels and trop | 1.6 MB | 0.4 MB | tanach.us | Public domain |
 | `rashi` | Rashi on Chumash, with vowels | 2.8 MB | 0.8 MB | Rosenbaum and Silbermann | Public domain |
+| `nach` | Nevi'im and Kesuvim, with vowels and trop | 4.8 MB | 1.3 MB | tanach.us | Public domain |
+| `rashi_nach` | Rashi on Nach, with vowels | 6.6 MB | 1.7 MB | Sefaria; Metsudah on Yehoshua, Melachim and the five Megillos | CC0; Metsudah's CC BY |
+| `metzudas_david` | Metzudas David, on all of Nach but Rus, Eichah and Esther | 5.8 MB | 1.6 MB | On Your Way | Public domain |
+| `metzudas_tzion` | Metzudas Tzion, on the same | 2.3 MB | 0.6 MB | On Your Way | Public domain |
+
+Chumash and Nach together are all of Tanach. An app that wants one sefer of it
+lists that sefer's files and the contents instead of the folder:
+
+```yaml
+    - packages/seforim_offline/books/nach/index.json
+    - packages/seforim_offline/books/nach/psalms.json
+```
 
 **CC BY-NC means the app can't be commercial, and has to credit the edition.**
 [LICENSE](LICENSE) has the credits, and Flutter adds that file to an app's
 licenses page by itself. `PartInfo.edition` has the same facts, to show beside
 the text. The Rambam's introduction (the part before the first halachos, with the
 lists of mitzvos) is CC BY-SA instead: credit Wikisource, and share any changed
-version under the same license.
+version under the same license. Metsudah's Rashi is CC BY: credit it, also in
+an app that is sold.
 
 ## What's in a line
 
 - `id` is permanent. Point at a line with it (timings, bookmarks); it stays
   when Sefaria edits or renumbers the text.
 - `address` is the line's place in Sefaria today: `[chapter, paragraph]`, and
-  for Rashi `[chapter, verse, comment]`, which is how Rashi is matched to the
-  Chumash.
+  for Rashi and the Metzudos `[chapter, verse, comment]`, which is how a comment
+  is matched to its verse.
 - `text` is plain. What was bold or small in print, and the page and daily
   portion marks, are offsets into it.
 

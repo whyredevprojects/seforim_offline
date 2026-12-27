@@ -29,6 +29,10 @@ ES modules only, with TypeScript types.
 | `seforim-offline/rambam` | `rambam` | Mishneh Torah, with vowels | CC BY-NC; the introduction CC BY-SA |
 | `seforim-offline/chumash` | `chumash` | Chumash, with vowels and trop | Public domain |
 | `seforim-offline/rashi` | `rashi` | Rashi on Chumash, with vowels | Public domain |
+| `seforim-offline/nach` | `nach` | Nevi'im and Kesuvim, with vowels and trop | Public domain |
+| `seforim-offline/rashi-nach` | `rashiNach` | Rashi on Nach, with vowels | CC0; Yehoshua, Melachim and the Megillos CC BY |
+| `seforim-offline/metzudas-david` | `metzudasDavid` | Metzudas David on Nach | Public domain |
+| `seforim-offline/metzudas-tzion` | `metzudasTzion` | Metzudas Tzion on Nach | Public domain |
 
 **CC BY-NC means the project can't be commercial, and has to credit the
 edition.** The credits are in `LICENSE`, and each part has its `edition`.
@@ -46,7 +50,8 @@ never import isn't in the build at all.
 `id` is permanent, and the same in the
 [Dart package](https://github.com/whyredevprojects/seforim_offline), so timings
 or bookmarks made in one work in the other. `address` is the line's place in
-Sefaria (`[chapter, paragraph]`; for Rashi, `[chapter, verse, comment]`) and
+Sefaria (`[chapter, paragraph]`; for Rashi and the
+Metzudos, `[chapter, verse, comment]`) and
 can change with an update.
 
 Not made or endorsed by Sefaria.

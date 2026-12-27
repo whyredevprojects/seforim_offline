@@ -35,6 +35,9 @@ final class BookSource {
 const _kehot = {'Kehot Publication Society': 'CC-BY-NC'};
 const _torah = ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy'];
 
+/// The names of the two parts of Nach in Sefaria's categories.
+const _nach = ['Prophets', 'Writings'];
+
 const books = [
   BookSource(
     Sefer.tanya,
@@ -124,5 +127,47 @@ const books = [
               'Silbermann -- corrected vocalization':
           'Public Domain',
     },
+  ),
+  BookSource(
+    Sefer.nach,
+    he: 'נביאים וכתובים',
+    en: 'Nach',
+    category: ['Tanakh'],
+    groups: _nach,
+    editions: {"Tanach with Ta'amei Hamikra": 'Public Domain'},
+  ),
+  BookSource(
+    Sefer.rashiNach,
+    he: 'רש"י על נ"ך',
+    en: 'Rashi on Nach',
+    category: ['Tanakh', 'Rishonim on Tanakh', 'Rashi'],
+    groups: _nach,
+    // Those with vowels. Every sefer has exactly one of them.
+    editions: {
+      'Sefaria Vocalized Edition': 'CC0',
+      'The Book of Joshua, Metsudah Publications, 1997': 'CC-BY',
+      // Sefaria has Kings I under this name with a space at its end.
+      'The Metsudah Tanach series, Lakewood, N.J': 'CC-BY',
+      'The Metsudah Tanach series, Lakewood, N.J ': 'CC-BY',
+      'The Metsudah Five Megillot, Lakewood, N.J., 2001': 'CC-BY',
+    },
+  ),
+  // There are no Metzudos on Rus, Eichah and Esther. Sefaria has no edition
+  // of them with vowels.
+  BookSource(
+    Sefer.metzudasDavid,
+    he: 'מצודת דוד',
+    en: 'Metzudas David',
+    category: ['Tanakh', 'Acharonim on Tanakh', 'Metzudat David'],
+    groups: _nach,
+    editions: {'On Your Way': 'Public Domain'},
+  ),
+  BookSource(
+    Sefer.metzudasTzion,
+    he: 'מצודת ציון',
+    en: 'Metzudas Tzion',
+    category: ['Tanakh', 'Acharonim on Tanakh', 'Metzudat Zion'],
+    groups: _nach,
+    editions: {'On Your Way': 'Public Domain'},
   ),
 ];

@@ -9,7 +9,13 @@ enum Sefer {
   mishnah('mishnah'),
   rambam('rambam'),
   chumash('chumash'),
-  rashi('rashi');
+  rashi('rashi'),
+
+  /// Nevi'im and Kesuvim. With [chumash], all of Tanach.
+  nach('nach'),
+  rashiNach('rashi_nach'),
+  metzudasDavid('metzudas_david'),
+  metzudasTzion('metzudas_tzion');
 
   const Sefer(this.id);
 
@@ -46,8 +52,8 @@ final class Edition {
   /// Where Sefaria took the text from, as a URL.
   final String source;
 
-  /// As Sefaria states it: `Public Domain`, `CC-BY-NC`, `CC-BY-SA`, or
-  /// `unknown`, which Sefaria asks developers to treat as CC-BY-NC.
+  /// As Sefaria states it: `Public Domain`, `CC0`, `CC-BY`, `CC-BY-NC`,
+  /// `CC-BY-SA`, or `unknown`, which Sefaria asks developers to treat as CC-BY-NC.
   final String license;
 
   bool get isPublicDomain => license == 'Public Domain';
@@ -183,7 +189,7 @@ final class Line {
   final String id;
 
   /// Where Sefaria has the line within its part, counting from 1: chapter and
-  /// paragraph, or for Rashi chapter, verse and comment. Unlike [id] it can
+  /// paragraph, or for a commentary chapter, verse and comment. Unlike [id] it can
   /// change with an update. `'${info.ref} ${address.join(':')}'` is a
   /// reference Sefaria understands.
   final List<int> address;

@@ -10,8 +10,9 @@ export interface Edition {
   /** Where Sefaria took the text from, as a URL. */
   readonly source: string;
   /**
-   * As Sefaria states it: `Public Domain`, `CC-BY-NC`, or `unknown`, which
-   * Sefaria asks developers to treat as CC-BY-NC.
+   * As Sefaria states it: `Public Domain`, `CC0`, `CC-BY`, `CC-BY-NC`,
+   * `CC-BY-SA`, or `unknown`, which Sefaria asks developers to treat as
+   * CC-BY-NC.
    */
   readonly license: string;
 }
@@ -65,7 +66,7 @@ export interface Line {
   readonly id: string;
   /**
    * Where Sefaria has the line within its part, counting from 1: chapter and
-   * paragraph, or for Rashi chapter, verse and comment. It can change with an
+   * paragraph, or for a commentary chapter, verse and comment. It can change with an
    * update.
    */
   readonly address: readonly number[];
