@@ -85,6 +85,9 @@ void main() {
       }, names.difference({'Ruth', 'Lamentations', 'Esther'}));
     }
 
+    // The Hakdamah, and as far as the transcript goes.
+    expect(await chapters(Sefer.derechChaim), [1, 16]);
+
     // 83 sets of halachos with 1,000 chapters by the Rambam's count, which has
     // no numbers for the order of prayer; then the four texts of the
     // introduction, the last of them an overview of the 14 books.

@@ -1,4 +1,5 @@
-/// Brings the books in from Sefaria's API into `lib/books/`.
+/// Brings the books into `lib/books/` from Sefaria's API, or for a book Sefaria
+/// doesn't have, from its transcript in `tool/text/`.
 ///
 ///     dart run tool/import.dart            # every book
 ///     dart run tool/import.dart tanya      # some
@@ -14,6 +15,7 @@ import 'package:seforim_offline/seforim_offline.dart';
 import 'src/books.dart';
 import 'src/clean.dart';
 import 'src/line_ids.dart';
+import 'src/transcript.dart';
 
 typedef Json = Map<String, Object?>;
 
@@ -51,14 +53,32 @@ Map<String, ({String part, String text})> _oldLines(Sefer s) {
 }
 
 Future<void> _import(BookSource book, Set<String> taken) async {
-  final leaves = await _leaves(book);
+  final transcript = book.transcript;
+  final written = {
+    if (transcript != null)
+      for (final p in readTranscript(File(transcript.path).readAsStringSync()))
+        p.id: p,
+  };
+  final leaves = transcript == null
+      ? await _leaves(book)
+      : [
+          for (final p in written.values)
+            (
+              id: p.id,
+              ref: '${book.en}, ${p.en}',
+              title: {'he': p.he, 'en': p.en},
+              group: null,
+              depth: p.chapters.length > 1 ? 2 : 1,
+              sectionName: null,
+            ),
+        ];
   final old = _oldLines(book.sefer);
   final gone = {
     for (final l in old.values) l.part,
   }.difference({for (final l in leaves) l.id});
   if (gone.isNotEmpty) {
     throw StateError(
-      '${book.sefer.id}: Sefaria no longer has $gone. If a part was renamed, '
+      '${book.sefer.id}: the source no longer has $gone. If a part was renamed, '
       'rename its file to match so its lines keep their ids; if it was '
       'removed, delete the file.',
     );
@@ -71,7 +91,20 @@ Future<void> _import(BookSource book, Set<String> taken) async {
   // Eight at a time: quick, and light on Sefaria.
   for (var i = 0; i < leaves.length; i += 8) {
     final batch = leaves.skip(i).take(8).toList();
-    final texts = await Future.wait([for (final l in batch) _text(book, l)]);
+    final texts = transcript == null
+        ? await Future.wait([for (final l in batch) _text(book, l)])
+        : [
+            for (final l in batch)
+              {
+                'versionTitle': book.editions.keys.single,
+                'versionSource': transcript.source,
+                'license': book.editions.values.single,
+                'text': switch (written[l.id]!.chapters) {
+                  [final only] => only,
+                  final chapters => chapters,
+                },
+              },
+          ];
     for (final (n, leaf) in batch.indexed) {
       final version = texts[n];
       // Wikisource's edition has a page, so a source, for each text.

@@ -3,6 +3,7 @@ import 'package:test/test.dart';
 import '../tool/import.dart' show hebrewNumber;
 import '../tool/src/clean.dart';
 import '../tool/src/line_ids.dart';
+import '../tool/src/transcript.dart';
 
 void main() {
   group('cleanLine', () {
@@ -89,6 +90,28 @@ void main() {
 
     test('repeated lines get ids of their own', () {
       expect(assign(['כמו', 'כמו']).toSet(), hasLength(2));
+    });
+  });
+
+  group('readTranscript', () {
+    test('reads parts, chapters and pages', () {
+      final parts = readTranscript(
+        '# introduction | הקדמה | Introduction\n{ב,א}כתיב\n\n'
+        '# gate | שער | Gate\n## 1\n<b>הנה</b> א\nב\n## 2\nג {ה,א}ד\n',
+      );
+      expect([for (final p in parts) p.id], ['introduction', 'gate']);
+      expect(parts[0].chapters.single, hasLength(1));
+      expect([for (final c in parts[1].chapters) c.length], [2, 1]);
+      final line = cleanLine(parts[1].chapters[1].single);
+      expect(line.text, 'ג ד');
+      expect(line.marks, [(2, 'ה,א')]);
+    });
+
+    test('stops at anything out of place', () {
+      const part = '# gate | שער | Gate\n';
+      for (final bad in ['א', '$part## 2\nא', '$part# x\nא']) {
+        expect(() => readTranscript(bad), throwsFormatException, reason: bad);
+      }
     });
   });
 

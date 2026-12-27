@@ -9,6 +9,7 @@ final class BookSource {
     this.titles = const [],
     this.category = const [],
     this.groups = const [],
+    this.transcript,
     required this.editions,
   });
 
@@ -26,11 +27,18 @@ final class BookSource {
   /// How the names of the subcategories to take from [category] begin.
   final List<String> groups;
 
+  /// Instead of a text of Sefaria's: a file in this repository, in the format
+  /// `transcript.dart` reads. Its one edition is the first of [editions].
+  final Transcript? transcript;
+
   /// Sefaria's version titles, each with what Sefaria must say its license is.
   /// The first one a text has is used. The import stops if the license is
   /// anything else, so a change of license is never picked up unnoticed.
   final Map<String, String> editions;
 }
+
+/// A text typed or scanned from a printed book, and where the book is from.
+typedef Transcript = ({String path, String source});
 
 const _kehot = {'Kehot Publication Society': 'CC-BY-NC'};
 const _torah = ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy'];
@@ -66,6 +74,17 @@ const books = [
     en: 'Torah Or',
     titles: ['Torah Ohr'],
     editions: _kehot,
+  ),
+  BookSource(
+    Sefer.derechChaim,
+    he: 'דרך חיים',
+    en: 'Derech Chaim',
+    transcript: (
+      path: 'tool/text/derech_chaim.txt',
+      source: 'https://www.hebrewbooks.org',
+    ),
+    // The edition says "All rights reserved"; the text is from 1819.
+    editions: {'Kehot Publication Society, 2012': 'unknown'},
   ),
   BookSource(
     Sefer.gateOfUnity,
